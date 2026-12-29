@@ -1,0 +1,549 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramdev Chaudhary | AI Engineer</title>
+<meta name="description" content="Ramdev Chaudhary builds AI systems: retrieval chatbots, matching engines, low-latency inference and AI security.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAEBD7;      /* antique white */
+  --oak:#3B2618;        /* dark oak */
+  --ink:#14110F;
+  --navy:#1F3A6E;
+  --tint:#E1E5E9;       /* rule boxes */
+  --text:'Baskervville',Baskerville,'Libre Baskerville',Georgia,serif;
+  --heavy:'Libre Baskerville',Baskerville,Georgia,serif;
+  --s:1.1;              /* hero zoom, calculated in the script */
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 var(--text);overflow-x:hidden}
+a{color:var(--navy);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+
+/* ---------- Nav ---------- */
+.nav{
+  position:fixed;z-index:20;top:16px;left:0;right:0;margin:0 auto;
+  width:calc(100% - 32px);max-width:1200px;height:60px;padding:0 12px;
+  display:grid;grid-template-columns:repeat(6,1fr);align-items:center;
+  background:var(--oak);border-radius:16px;box-shadow:0 6px 20px rgba(20,12,6,.35);
+  transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;
+}
+.nav a{color:#fff;text-decoration:none;text-align:center;font-size:17px;line-height:1;padding:12px 4px}
+.nav a span{padding-bottom:3px;border-bottom:1px solid transparent;transition:border-color .2s}
+.nav a:hover span,.nav a[aria-current] span{border-color:#fff}
+.nav a:focus-visible{outline-color:#fff;outline-offset:-4px;border-radius:8px}
+.js .nav{opacity:0;transform:translateY(-140%)}
+.js.step-nav .nav{opacity:1;transform:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;background:#1b1512}
+.plate-wrap,.front{position:absolute;inset:0;overflow:hidden}
+.front{z-index:30;pointer-events:none}
+.plate,.cut{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:50% 0;transform-origin:50% 100%;transform:scale(var(--s));
+}
+.plate{transition:transform 1.5s cubic-bezier(.2,.8,.2,1) .12s,opacity .8s}
+.cut{transition:transform 1s cubic-bezier(.2,.9,.25,1),opacity .2s}
+.js .plate{opacity:0;transform:scale(1)}
+.js.step-bg .plate{opacity:1}
+.js .cut{opacity:0;transform:scale(1)}
+.js.step-pop .plate{transform:scale(var(--s))}
+.js.step-pop .cut{opacity:1;transform:scale(var(--s))}
+
+.handles{
+  position:absolute;left:7vw;top:36%;pointer-events:auto;
+  display:flex;flex-direction:column;align-items:center;gap:30px;
+}
+.social{display:flex;gap:30px;margin:0;padding:0;list-style:none}
+.social li,.resume-wrap{transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .social li,.js .resume-wrap{opacity:0;transform:translateY(50px)}
+.js.step-social .social li,.js.step-social .resume-wrap{opacity:1;transform:none}
+.social li:nth-child(2){transition-delay:.14s}
+.social li:nth-child(3){transition-delay:.28s}
+.resume-wrap{transition-delay:.5s}
+.social a{display:block;padding:6px;color:#fff;animation:bob 4s ease-in-out infinite}
+.social li:nth-child(2) a{animation-delay:-1.3s}
+.social li:nth-child(3) a{animation-delay:-2.6s}
+.social svg{display:block;width:38px;height:38px;fill:currentColor;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6));transition:transform .2s}
+.social a:hover svg{transform:scale(1.15)}
+.social a:focus-visible,.resume:focus-visible{outline-color:#fff}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.resume{
+  display:inline-block;padding:14px 34px;border-radius:12px;background:var(--paper);color:var(--ink);
+  font-size:18px;line-height:1.2;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.4);transition:background .2s;
+}
+.resume:hover{background:#fff}
+
+/* Tall screens: the face fills the width, so handles sit at the bottom */
+@media (max-aspect-ratio:5/4){
+  .front::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,rgba(20,12,8,.88))}
+  .handles{left:0;right:0;top:auto;bottom:36px;z-index:1;gap:20px}
+}
+
+/* ---------- Pages ---------- */
+.page{max-width:1080px;margin:0 auto;padding:56px 32px 72px;scroll-margin-top:64px}
+.running{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 28px}
+.title{font-weight:400;font-size:clamp(38px,6.2vw,68px);line-height:1.12;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.title em{color:var(--navy)}
+.top-rule{border-top:6px solid var(--ink);padding-top:28px}
+.thin{border:0;border-top:1px solid var(--ink);margin:28px 0}
+
+.cols{columns:2;column-gap:56px;column-rule:1px solid var(--ink)}
+.duo{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;position:relative}
+.duo::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid var(--ink)}
+.duo>*{min-width:0}
+
+p{margin:0 0 12px}
+.cols p,.duo p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.entry{break-inside:avoid;padding-bottom:34px}
+.when{font-size:13px;line-height:1.5;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin:0 0 4px;text-align:left!important}
+h3{font:700 21px/1.3 var(--heavy);margin:0 0 6px;text-wrap:balance}
+.org{font-style:italic;text-align:left!important}
+b,strong{font-family:var(--heavy);font-weight:700;font-size:.9em}
+.lead{font-size:20px}
+.dropcap::first-letter{float:left;font-size:4.5em;line-height:.8;padding:.06em .08em 0 0}
+
+.rule{break-inside:avoid;background:var(--tint);padding:16px 20px;margin:6px 0 30px}
+.rule small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
+.rule p{font-style:italic;margin:0;text-align:left}
+
+figure{break-inside:avoid;margin:18px 0 28px}
+figure svg{display:block;width:100%;max-width:380px;margin:0 auto;font-family:var(--text);font-size:13px;fill:none;stroke:var(--ink);stroke-width:1.6}
+figure svg text{fill:var(--ink);stroke:none;text-anchor:middle}
+figure svg .n{stroke:var(--navy)}
+figure svg .f{fill:var(--tint);stroke:var(--navy)}
+
+.steps{list-style:none;counter-reset:s;margin:8px 0 16px;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin-bottom:10px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-.12em;font-style:italic;font-size:1.3em;color:var(--navy)}
+.id{font-size:15px;overflow-wrap:anywhere;text-align:left!important}
+
+/* ---------- Connect ---------- */
+.intro{align-self:start;position:sticky;top:110px}
+.field{margin-bottom:26px}
+.field label{display:block;margin-bottom:8px}
+input,textarea{
+  width:100%;font:inherit;color:inherit;background:var(--tint);
+  border:0;border-bottom:1.5px solid var(--ink);border-radius:0;padding:12px 14px;
+}
+textarea{min-height:84px;resize:vertical;display:block}
+.trap{position:absolute;left:-9999px}
+button{
+  font:inherit;color:#fff;background:var(--oak);border:0;border-radius:12px;padding:15px 34px;cursor:pointer;transition:background .2s;
+}
+button:hover{background:#573A26}
+button:disabled{opacity:.6;cursor:wait}
+#status{margin-top:16px;text-align:left}
+#lens text{font-size:19px;fill:var(--navy)}
+#lens .word{font-size:20px;fill:var(--ink)}
+footer{max-width:1080px;margin:0 auto;padding:0 32px 40px}
+
+/* ---------- Small screens ---------- */
+@media (max-width:760px){
+  body{font-size:17px}
+  .nav{top:8px;width:calc(100% - 16px);height:auto;grid-template-columns:repeat(3,1fr);padding:4px 6px 14px}
+  .nav a{font-size:15px;padding:12px 2px}
+  .page{padding:44px 20px 48px;scroll-margin-top:80px}
+  .cols{columns:1}
+  .duo{grid-template-columns:1fr;row-gap:12px}
+  .duo::before{display:none}
+  .cols p,.duo p{text-align:left}
+  .intro{position:static}
+  footer{padding:0 20px 32px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a href="#about"><span>About</span></a>
+  <a href="#experience"><span>Experience</span></a>
+  <a href="#projects"><span>Projects</span></a>
+  <a href="#research"><span>Research</span></a>
+  <a href="#certifications"><span>Certifications</span></a>
+  <a href="#connect"><span>Connect</span></a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="plate-wrap"><img class="plate" src="background.png" alt="Ramdev Chaudhary, smiling, in front of a carved wooden door"></div>
+  <div class="front">
+    <img class="cut" src="cutout.png" alt="">
+    <div class="handles">
+      <style>
+        /* Resume button: bigger bold label, tighter box */
+        .front .resume{font:700 23px/1.2 var(--heavy);padding:10px 18px}
+        /* Wide screens: bottom left, with room from both edges */
+        @media (min-aspect-ratio:5/4){
+          .front .handles{top:auto;bottom:64px;left:64px;gap:24px}
+        }
+      </style>
+      <ul class="social">
+        <li><a href="mailto:ramoware@gmail.com" aria-label="Email ramoware@gmail.com" title="ramoware@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></a></li>
+        <li><a href="https://github.com/ramoware" target="_blank" rel="noopener" aria-label="GitHub: ramoware" title="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/ramdevchaudhary" target="_blank" rel="noopener" aria-label="LinkedIn: ramdevchaudhary" title="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+      </ul>
+      <div class="resume-wrap"><a class="resume" href="resume.pdf" download="Ramdev_Chaudhary_Resume.pdf">Resume</a></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= ABOUT ================= -->
+<section class="page" id="about">
+  <div class="top-rule">
+    <h1 class="title">Ramdev Chaudhary<br><em>Builds AI Systems</em><br>for Real Problems</h1>
+  </div>
+  <hr class="thin">
+  <div class="cols">
+    <p class="lead dropcap">I started out selling over the phone. I had a few seconds before people hung up, so I learned to find out what someone needed before I offered them anything.</p>
+    <p class="lead">I still work that way, but now I build the thing too. I have made retrieval chatbots, matching engines, a transformer engine in C++ and a breathing monitor that runs on Wi-Fi.</p>
+    <div class="entry">
+      <p class="when">Jun 2024 – Jun 2027</p>
+      <h3>BSc, Information Technology</h3>
+      <p class="org">Ramanand Arya D A V College</p>
+      <p>My grade so far is <b>8.64</b>. Outside class I spend my time on research, projects, coding competitions and internships.</p>
+      <p class="lead"> This year represented our college in the final round of Aavishkar Research Convention.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="page" id="experience">
+  <p class="running"><span>Ramdev Chaudhary</span><span>2</span></p>
+  <h2 class="title">Experience, <em>Latest First</em></h2>
+  <hr class="thin">
+  <div class="cols">
+    <article class="entry">
+      <p class="when">Dec 2026 – Present</p>
+      <h3>Forward Deployed Engineer</h3>
+      <p class="org">Ambe International, Recruitment and Mobility. Worli, hybrid</p>
+      <p>I am building <b>agentic outbound workflows</b> that reach prospects faster, and the data routing behind our matching engine. I also improve our pages for search engines and AI search.</p>
+    </article>
+    <article class="entry">
+      <p class="when">Sep 2026 – Nov 2026</p>
+      <h3>Web Application Developer</h3>
+      <p class="org">Freelance. Thane, hybrid</p>
+      <p>I landed two clients in three months. Both run fashion brands on Instagram, and I built each an <b>e-commerce site</b> with payments and an admin portal for inventory and design. I also handled SEO and GEO so shoppers could find them on Google and in AI search. One of them is Velor Collection.</p>
+    </article>
+    <article class="entry">
+      <p class="when">Apr 2026 – Jul 2026</p>
+      <h3>Artificial Intelligence Engineer</h3>
+      <p class="org">RATIO AI. Part-time, remote</p>
+      <p>I built defences for LLM systems against <b>prompt injection</b> and <b>data poisoning</b>. I also wrote a security and compliance rulebook based on the NIST AI RMF and the EU AI Act.</p>
+    </article>
+    <article class="entry">
+      <p class="when">Apr 2026 – Jul 2026</p>
+      <h3>Artificial Intelligence Intern</h3>
+      <p class="org">Sapio Analytics. Mumbai, on-site</p>
+      <p>I built a <b>hyperlocal RAG chatbot</b> for the Saksham platform, on a setup that later projects can reuse. For the Saksham Skill Census I built the main database and an engine that matches people to jobs and courses. I also researched reinforcement learning for teams of humans and AI agents.</p>
+    </article>
+    <article class="entry">
+      <p class="when">Feb 2026 – Mar 2026</p>
+      <h3>Machine Learning Intern</h3>
+      <p class="org">Sapio Analytics. Mumbai, hybrid</p>
+      <p>For a KBZ Pay language project in Myanmar, I designed a survey based on where people lived and what they earned. Its scenario questions fed reinforcement learning, and the CEO praised the idea. I also researched Mumbai's H-West Ward for the Maharashtra government's Skill Census.</p>
+    </article>
+    <div class="rule"><small>Rule</small><p>An answer that works everywhere often misses what matters here. Get the local data first.</p></div>
+    <article class="entry">
+      <p class="when">Apr 2025 – Sep 2025</p>
+      <h3>IT Solutions Developer</h3>
+      <p class="org">Sun Enterprises. Internship, Thane</p>
+      <p>I built <b>internal tools</b> to sort and track luxury home décor and storage stock for our shops and for clients such as Mason Home. I also managed our Amazon listings and helped run social media.</p>
+    </article>
+    <article class="entry">
+      <p class="when">Aug 2024 – Jul 2025</p>
+      <h3>Sales Executive</h3>
+      <p class="org">Business Process Outsourcing. Thane, on-site</p>
+      <p>I sold by phone. <b>Pattern interrupts</b> kept people on the line, <b>BANT</b> told me who had the need and the budget, and objection handling kept me calm when they said no.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="page" id="projects">
+  <p class="running"><span>Ramdev Chaudhary</span><span>3</span></p>
+  <h2 class="title">Projects, <em>Measured</em></h2>
+  <hr class="thin">
+  <div class="duo">
+    <article>
+      <p class="when">C++17, Python, AVX2</p>
+      <h3>Limit Order Book Transformer Engine and Backtester</h3>
+      <p>This engine runs transformer attention over order book data <b>entirely on the CPU</b>. Skipping the GPU also skips the time spent moving data to it and back.</p>
+      <figure>
+        <svg viewBox="0 0 320 160" role="img" aria-label="Order book: bids stacked on the left and asks on the right of the mid price">
+          <text x="80" y="16">Bids</text><text x="240" y="16">Asks</text>
+          <path d="M160 24V136" stroke-dasharray="4 4"/>
+          <g class="f"><rect x="112" y="30" width="44" height="16"/><rect x="82" y="52" width="74" height="16"/><rect x="96" y="74" width="60" height="16"/><rect x="42" y="96" width="114" height="16"/><rect x="20" y="118" width="136" height="16"/></g>
+          <g><rect x="164" y="30" width="34" height="16"/><rect x="164" y="52" width="62" height="16"/><rect x="164" y="74" width="92" height="16"/><rect x="164" y="96" width="80" height="16"/><rect x="164" y="118" width="128" height="16"/></g>
+          <text x="160" y="154">Mid price</text>
+        </svg>
+      </figure>
+      <p><b>How fast is it?</b> The median latency is 16.4 microseconds and the p99 is 38.5, on a Windows reference machine.</p>
+      <p><b>What made the difference?</b> A hand-written AVX2 kernel gives a 1.27x overall speedup, confirmed by an ablation benchmark.</p>
+      <p><b>How are signals judged?</b> By Sharpe ratio and maximum drawdown, after fees, spread, slippage, sizing and thresholds.</p>
+      <p><b>Does it make money?</b> That is not tested yet. The 986-trade backtest used an untrained model, to check that the measuring works.</p>
+      <p>Python turns 20,000 snapshots into flat binary windows. The C++ engine reads them with no parsing and no dependencies, on Windows and Linux.</p>
+      <div class="rule"><small>Rule</small><p>Being right about direction is not enough. Count the costs, then judge the signal.</p></div>
+    </article>
+    <article>
+      <p class="when">ESP32, Wi-Fi CSI, PINN</p>
+      <h3>CSINAPTIC: Contactless Respiratory Monitoring</h3>
+      <p>Breathing rate is an early sign of sepsis, pneumonia and respiratory failure. It is often counted by hand, now and then. CSINAPTIC tracks it continuously from <b>Wi-Fi signals</b>, with nothing touching the patient.</p>
+      <figure>
+        <svg viewBox="0 0 320 160" role="img" aria-label="Two ESP32 nodes send Wi-Fi past a chest, producing a breathing waveform">
+          <rect x="14" y="36" width="34" height="34" rx="4"/><rect x="272" y="36" width="34" height="34" rx="4"/>
+          <text x="31" y="24">ESP32</text><text x="289" y="24">ESP32</text>
+          <path class="n" d="M58 42q8 11 0 22M70 36q12 17 0 34M82 30q16 23 0 46M262 42q-8 11 0 22M250 36q-12 17 0 34M238 30q-16 23 0 46"/>
+          <ellipse cx="160" cy="53" rx="46" ry="30"/><text x="160" y="58">Chest</text>
+          <path class="n" d="M20 124c17-30 23-30 40 0s23 30 40 0 23-30 40 0 23 30 40 0 23-30 40 0 23 30 40 0 23-30 40 0"/>
+          <text x="160" y="158">Breathing</text>
+        </svg>
+      </figure>
+      <ol class="steps">
+        <li>Two ESP32 nodes, 1 m apart, capture 64 Wi-Fi subcarriers at 20 Hz.</li>
+        <li>Filters remove noise and movement, then PCA and FFT find the breathing rate.</li>
+        <li>A physics-informed neural network applies a lung mechanics model to rebuild a clean waveform.</li>
+        <li>A nurse station screen shows the result live and flags apnea and tachypnea.</li>
+      </ol>
+      <p><b>How accurate is it?</b> The mean absolute error was 0.08 breaths per minute in a bedside prototype setup.</p>
+      <p><b>How quickly does it warn?</b> The apnea alert has a 2-second latency, for pauses longer than 10 seconds.</p>
+      <p><b>What does it cost?</b> The hardware comes to about ₹1,500, with an effective range of 1.0 to 1.5 m.</p>
+      <p>It was trained on the public WiRe-Breath dataset and checked in more than 10 metronome-guided trials.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section class="page" id="research">
+  <p class="running"><span>Ramdev Chaudhary</span><span>4</span></p>
+  <h2 class="title">Research on <em>Trust and Access</em></h2>
+  <hr class="thin">
+  <div class="duo">
+    <article>
+      <p class="when">Published 15 Nov 2025</p>
+      <h3>Equicourt: AI and ML-Based Legal Assistance System for Citizens</h3>
+      <p class="org">Galaxy Link, Vol. XIV, Issue I. ISSN 2319-8508. UGC-Listed Journal No. 47023</p>
+      <p>The paper proposes a system that sorts legal complaints by type and scores how severe they are. It combines <b>machine learning</b> with <b>rule-based logic</b>.</p>
+      <div class="rule"><small>Rule</small><p>When the outcome affects someone's rights, pair the model with rules a person can read.</p></div>
+    </article>
+    <article>
+      <p class="when">Security protocol</p>
+      <h3>VeriData Protocol: Authentic and Tamper-Proof Data Exchange</h3>
+      <p>VeriData is an application-layer protocol for low-latency data exchange. It combines light AI checks for deepfakes and anomalies, encryption based on risk, <b>post-quantum key encapsulation</b> and Merkle-root blockchain hashing.</p>
+      <figure>
+        <svg viewBox="0 0 320 160" role="img" aria-label="Merkle tree: a change in one data block changes every hash up to the root">
+          <path d="M160 34L84 68M84 92L46 122M84 92L122 122M236 92L274 122"/>
+          <path class="n" stroke-width="3" d="M160 34L236 68M236 92L198 122"/>
+          <rect class="f" x="126" y="8" width="68" height="26" rx="4"/><text x="160" y="26">Root</text>
+          <rect x="54" y="66" width="60" height="26" rx="4"/><text x="84" y="84">Hash</text>
+          <rect class="f" x="206" y="66" width="60" height="26" rx="4"/><text x="236" y="84">Hash</text>
+          <rect x="18" y="122" width="56" height="26" rx="4"/><text x="46" y="140">Data</text>
+          <rect x="94" y="122" width="56" height="26" rx="4"/><text x="122" y="140">Data</text>
+          <rect class="f" x="168" y="122" width="60" height="26" rx="4"/><text x="198" y="140">Edited</text>
+          <rect x="246" y="122" width="56" height="26" rx="4"/><text x="274" y="140">Data</text>
+        </svg>
+      </figure>
+      <p>If one block is edited, every hash above it changes, so tampering shows at the root.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= CERTIFICATIONS ================= -->
+<section class="page" id="certifications">
+  <p class="running"><span>Ramdev Chaudhary</span><span>5</span></p>
+  <h2 class="title">Certifications, <em>With Proof</em></h2>
+  <hr class="thin">
+  <div class="cols">
+    <article class="entry">
+      <p class="when">Oct 2026</p>
+      <h3>Introductory Course in Real Analysis</h3>
+      <p class="org">Indian Institute of Technology, Kharagpur</p>
+      <p class="id">NPTEL26MA131S660401597<br><a href="https://beta.nptel.ac.in/verify/NOC-C5JE-XX7S-GA2PN" target="_blank" rel="noopener">View credential</a></p>
+    </article>
+    <article class="entry">
+      <p class="when">May 2026</p>
+      <h3>Financial Research Analyst</h3>
+      <p class="org">StockGro</p>
+    </article>
+    <article class="entry">
+      <p class="when">Apr 2026</p>
+      <h3>Deep Learning for Natural Language Processing</h3>
+      <p class="org">Indian Institute of Technology, Kharagpur</p>
+      <!-- TODO: add the correct certificate link here -->
+      <p class="id">NPTEL26CS33S761300155</p>
+    </article>
+    <article class="entry">
+      <p class="when">Apr 2026</p>
+      <h3>Business Fundamentals for Entrepreneurs</h3>
+      <p class="org">Indian Institute of Technology, Bombay</p>
+      <p class="id">NPTEL26MG11S461301518<br><a href="https://nptel.ac.in/noc/E_Certificate/NOC26MG11S46130151804800072" target="_blank" rel="noopener">View credential</a></p>
+    </article>
+    <article class="entry">
+      <p class="when">Feb 2026</p>
+      <h3>Machine Learning Engineer</h3>
+      <p class="org">MSDE Skill India</p>
+      <p>Statistical learning and model evaluation metrics.</p>
+    </article>
+    <article class="entry">
+      <p class="when">Oct 2024</p>
+      <h3>Ethical Hacking</h3>
+      <p class="org">Indian Institute of Technology, Kharagpur</p>
+      <p>Penetration testing, web and network security, and vulnerability assessment.</p>
+      <p class="id">NPTEL24CS94S353500361<br><a href="https://nptel.ac.in/noc/E_Certificate/NPTEL24CS94S35350036104229558" target="_blank" rel="noopener">View credential</a></p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= CONNECT ================= -->
+<section class="page" id="connect">
+  <p class="running"><span>Ramdev Chaudhary</span><span>6</span></p>
+  <h2 class="title">Should We <em>Connect?</em></h2>
+  <hr class="thin">
+  <div class="duo">
+    <div class="intro">
+      <p class="lead">In sales, you qualify a prospect before you pitch, so nobody's time is wasted. These six questions do that for both of us.</p>
+      <figure>
+        <svg id="lens" viewBox="0 0 320 220" role="img" aria-label="A magnifying glass surrounded by six question marks. Each becomes a tick when you answer a question.">
+          <circle cx="160" cy="105" r="56" stroke-width="2.5"/>
+          <path d="M201 146l44 46" stroke-width="9"/>
+          <text class="word" x="160" y="112">Fit</text>
+          <text class="q" x="82" y="62">?</text><text class="q" x="160" y="32">?</text><text class="q" x="238" y="62">?</text>
+          <text class="q" x="250" y="118">?</text><text class="q" x="82" y="162">?</text><text class="q" x="70" y="112">?</text>
+        </svg>
+      </figure>
+      <div class="rule"><small>Rule</small><p>Short, honest answers beat polished ones. "I don't know yet" is a fine answer.</p></div>
+    </div>
+
+    <!-- Formspree: replace YOUR_FORM_ID with your form's ID -->
+    <form id="form" action="https://formspree.io/f/mrpkjvbj" method="POST">
+      <input type="hidden" name="_subject" value="Portfolio: should we connect?">
+      <div class="trap" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+
+      <div class="field"><label for="q1"><b>Are you building AI solutions, or helping to build them?</b> Tell me what it does and who uses it.</label>
+        <textarea class="ask" id="q1" name="Building AI" required></textarea></div>
+      <div class="field"><label for="q2"><b>Are you into research?</b> If so, which question are you trying to answer? (optional)</label>
+        <textarea class="ask" id="q2" name="Research"></textarea></div>
+      <div class="field"><label for="q3"><b>What is stuck right now?</b> Include what you have already tried.</label>
+        <textarea class="ask" id="q3" name="Problem" required></textarea></div>
+      <div class="field"><label for="q4"><b>What happens if nothing changes in six months?</b> This tells us both how much it matters. (optional)</label>
+        <textarea class="ask" id="q4" name="Cost of inaction"></textarea></div>
+      <div class="field"><label for="q5"><b>Who decides, and by when?</b> It may be you, a co-founder, a professor or a manager. (optional)</label>
+        <textarea class="ask" id="q5" name="Decision and timeline"></textarea></div>
+      <div class="field"><label for="q6"><b>What would each of us bring?</b> Think of time, budget, data, skills or introductions. (optional)</label>
+        <textarea class="ask" id="q6" name="What each brings"></textarea></div>
+
+      <div class="field"><label for="name"><b>Your name</b></label>
+        <input id="name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="email"><b>Your email</b></label>
+        <input id="email" type="email" name="email" autocomplete="email" required></div>
+
+      <button type="submit">Send my answers</button>
+      <p id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><hr class="thin"><p class="running" style="margin:0"><span>Ramdev Chaudhary</span><a href="#top">Back to top</a></p></footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const $ = s => document.querySelector(s);
+  const nav = $('.nav'), hero = $('.hero'), front = $('.front'), plate = $('.plate'), cut = $('.cut');
+
+  /* ---- Tune these two if you change the photo ---- */
+  const HEAD_TOP = 0.155;                                // top of hair, as a share of image height
+  const overlap = () => innerWidth <= 760 ? 9 : 18;      // px of hair over the nav bar
+
+  let navBottom = 76;
+
+  // Work out how much to enlarge so the hair just crosses the nav bar
+  function measure() {
+    navBottom = nav.offsetTop + nav.offsetHeight;
+    const W = hero.clientWidth, H = hero.clientHeight;
+    const ratio = cut.naturalWidth ? cut.naturalWidth / cut.naturalHeight : 1137 / 639;
+    const head = HEAD_TOP * Math.max(H, W / ratio);
+    const scale = (H - (navBottom - overlap())) / (H - head);
+    root.style.setProperty('--s', Math.min(1.4, Math.max(1, scale)).toFixed(4));
+    clip();
+  }
+
+  // While scrolling, tuck the cutout behind the nav so the links stay usable
+  function clip() {
+    const y = Math.max(0, scrollY);
+    front.style.clipPath = y < 1 ? 'none'
+      : `inset(${y + navBottom - overlap() * (1 - Math.min(y / 60, 1))}px 0 0 0)`;
+  }
+  addEventListener('scroll', clip, { passive: true });
+  addEventListener('resize', measure);
+
+  // Opening sequence: background, nav, cutout, handles
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const ready = img => img.decode().catch(() => {});
+  (async () => {
+    await Promise.race([Promise.all([ready(plate), ready(cut)]), wait(4000)]);
+    measure();
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for (const [step, ms] of [['step-bg', 700], ['step-nav', 750], ['step-pop', 850], ['step-social', 0]]) {
+      root.classList.add(step);
+      if (!calm) await wait(ms);
+    }
+  })();
+  cut.addEventListener('load', measure);
+
+  // Underline the current section in the nav
+  const links = [...nav.querySelectorAll('a')];
+  const spy = new IntersectionObserver(entries => entries.forEach(e => {
+    const link = links.find(a => a.hash === '#' + e.target.id);
+    if (e.isIntersecting) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }), { rootMargin: '-45% 0px -54% 0px' });
+  document.querySelectorAll('main section').forEach(s => spy.observe(s));
+
+  // Question marks around the lens become ticks
+  const form = $('#form'), status = $('#status'), marks = document.querySelectorAll('#lens .q');
+  const asks = document.querySelectorAll('.ask');
+  const tick = () => asks.forEach((a, i) => marks[i].textContent = a.value.trim() ? '✓' : '?');
+  form.addEventListener('input', tick);
+
+  // Send to Formspree without leaving the page
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (form.action.includes('YOUR_FORM_ID')) {
+      status.textContent = 'This form is not connected yet. Please email ramoware@gmail.com instead.';
+      return;
+    }
+    const button = form.querySelector('button');
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error();
+      form.reset(); tick();
+      status.textContent = 'Thank you, your answers are in. If there is a fit, I will write back.';
+    } catch {
+      status.textContent = 'That did not send, and your answers are still here. Try again, or email ramoware@gmail.com.';
+    }
+    button.disabled = false;
+  });
+})();
+</script>
+</body>
+</html>
